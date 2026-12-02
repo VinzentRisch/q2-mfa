@@ -19,24 +19,20 @@ from q2_mfa.pls.types import AssociationMatrix, PLSComponentSelection
 base = importr("base")
 mixomics = importr("mixOmics")
 
+# Exclude two mice each from lin, ref, and sun.
+_NUTRIMOUSE_EXCLUDED_IDS = ["37", "39", "27", "33", "34", "40"]
+
 
 def _load_nutrimouse():
     return mixomics.__rdata__.fetch("nutrimouse")["nutrimouse"]
 
 
-def _nutrimouse_sample_ids(data):
-    """Retains diet counts of 8, 8, 6, 6, and 6 in dataset order."""
-    sample_ids = pd.Index(base.rownames(data.rx2("gene")), name="sample-id")
-    diets = pd.Series(list(base.as_character(data.rx2("diet"))), index=sample_ids)
-    reduced_diets = diets[diets.isin(["lin", "ref", "sun"])]
-    excluded = reduced_diets.groupby(reduced_diets).tail(2).index
-    return sample_ids.drop(excluded)
-
-
 def nutrimouse_tables_factory():
     """Loads the gene and lipid tables for the filtered Nutrimouse samples."""
     data = _load_nutrimouse()
-    sample_ids = _nutrimouse_sample_ids(data)
+    sample_ids = pd.Index(base.rownames(data.rx2("gene"))).drop(
+        _NUTRIMOUSE_EXCLUDED_IDS
+    )
     tables = {}
     for block in ("gene", "lipid"):
         data_frame = base.as_data_frame(data.rx2(block))
@@ -57,7 +53,7 @@ def nutrimouse_metadata_factory():
     metadata = pd.DataFrame(
         {"diet": diets}, index=pd.Index(sample_ids, name="sample-id")
     )
-    return Metadata(metadata.loc[_nutrimouse_sample_ids(data)])
+    return Metadata(metadata.drop(index=_NUTRIMOUSE_EXCLUDED_IDS))
 
 
 def nutrimouse_tuned_ncomp_factory():

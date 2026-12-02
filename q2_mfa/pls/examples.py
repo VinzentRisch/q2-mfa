@@ -23,13 +23,9 @@ mixomics = importr("mixOmics")
 _NUTRIMOUSE_EXCLUDED_IDS = ["37", "39", "27", "33", "34", "40"]
 
 
-def _load_nutrimouse():
-    return mixomics.__rdata__.fetch("nutrimouse")["nutrimouse"]
-
-
 def nutrimouse_tables_factory():
     """Loads the gene and lipid tables for the filtered Nutrimouse samples."""
-    data = _load_nutrimouse()
+    data = mixomics.__rdata__.fetch("nutrimouse")["nutrimouse"]
     sample_ids = pd.Index(base.rownames(data.rx2("gene"))).drop(
         _NUTRIMOUSE_EXCLUDED_IDS
     )
@@ -47,7 +43,7 @@ def nutrimouse_tables_factory():
 
 def nutrimouse_metadata_factory():
     """Loads the diet metadata for the filtered Nutrimouse samples."""
-    data = _load_nutrimouse()
+    data = mixomics.__rdata__.fetch("nutrimouse")["nutrimouse"]
     sample_ids = list(base.rownames(data.rx2("gene")))
     diets = list(base.as_character(data.rx2("diet")))
     metadata = pd.DataFrame(

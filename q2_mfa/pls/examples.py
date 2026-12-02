@@ -30,7 +30,6 @@ _NUTRIMOUSE_EXCLUDED_IDS = ["27", "33", "34", "37", "39", "40"]
 
 
 def nutrimouse_tables_factory():
-    """Loads the gene and lipid tables for the filtered Nutrimouse samples."""
     data = mixomics.__rdata__.fetch("nutrimouse")["nutrimouse"]
     sample_ids = pd.Index(base.rownames(data.rx2("gene"))).drop(
         _NUTRIMOUSE_EXCLUDED_IDS
@@ -48,7 +47,6 @@ def nutrimouse_tables_factory():
 
 
 def nutrimouse_metadata_factory():
-    """Loads the diet metadata for the filtered Nutrimouse samples."""
     data = mixomics.__rdata__.fetch("nutrimouse")["nutrimouse"]
     sample_ids = list(base.rownames(data.rx2("gene")))
     diets = list(base.as_character(data.rx2("diet")))

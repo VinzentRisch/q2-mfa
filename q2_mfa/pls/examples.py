@@ -19,7 +19,13 @@ from q2_mfa.pls.types import AssociationMatrix, PLSComponentSelection
 base = importr("base")
 mixomics = importr("mixOmics")
 
-# Exclude two mice each from lin, ref, and sun.
+# Drop the last two mice in dataset order from each of lin, ref, and sun.
+# With eight mice per diet, the scaled diet indicators have tied leading
+# singular values. Numerical differences between macOS and Linux can then
+# lead DIABLO to start from different singular vectors and fit different models.
+# The resulting counts (8, 8, 6, 6, 6) and the five stratified folds used in
+# every example give a unique leading singular value in the full dataset and
+# in every possible training split.
 _NUTRIMOUSE_EXCLUDED_IDS = ["27", "33", "34", "37", "39", "40"]
 
 

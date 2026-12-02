@@ -20,7 +20,7 @@ base = importr("base")
 mixomics = importr("mixOmics")
 
 # Exclude two mice each from lin, ref, and sun.
-_NUTRIMOUSE_EXCLUDED_IDS = ["37", "39", "27", "33", "34", "40"]
+_NUTRIMOUSE_EXCLUDED_IDS = ["27", "33", "34", "37", "39", "40"]
 
 
 def nutrimouse_tables_factory():
